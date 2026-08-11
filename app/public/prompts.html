@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>AI Prompts</title>
+<style>
+  :root{--bg:#0b1020;--surface:#151b30;--surface2:#1d2540;--line:#2a3354;--text:#e7ecf5;--muted:#9aa6c4;--accent:#5b8cff;--accent2:#7c5cff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;max-width:820px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+  h1{font-size:22px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:13px;margin:2px 0 18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:18px}
+  .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cardhead h2{font-size:16px}
+  .meta{color:var(--muted);font-size:12px;margin-top:2px}
+  button{border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));cursor:pointer}
+  button.copied{background:#16a34a}
+  textarea{width:100%;min-height:320px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:vertical;white-space:pre}
+  .hint{color:var(--muted);font-size:12px;margin-top:8px}
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+  <h1>✍️ AI Prompts</h1>
+  <div class="sub">Tap Copy, then paste into any browsing-capable AI (with your base resume).</div>
+
+  <div class="card">
+    <div class="cardhead">
+      <div>
+        <h2>Resume Sharpening — top 7 roles</h2>
+        <div class="meta">Reads 7 JDs · sharpens base resume on recurring points · keyword bank · honesty guardrails</div>
+      </div>
+      <button onclick="copyPrompt('p1', this)">Copy</button>
+    </div>
+    <textarea id="p1" readonly spellcheck="false">You are an expert resume strategist for senior engineering-leadership roles. Help me sharpen my BASE resume so it lands harder against a specific set of target roles — without overclaiming.
+
+## About me
+Saubhagya Awaneesh — Senior Engineering Manager, Multiple Data Platforms at Grab (Singapore), since 2018; current title since Apr 2024. I lead a 25+ engineer org across SG/MY/ID/VN with engineering managers reporting to me (second-line leadership). I own 3 production platforms: CDP (1000+ governed attributes, certified profile marketplace, 1.6x targeting, 60+ services/8 product lines, real-time Scenarios sub-15s, +30-40% conversion), GrabX (config + experimentation: config canary cut incidents ~40%, automated A/B days&gt;hours, 3-5 person-days saved/test), and Scribe (instrumentation, -60% bad events). Platform eng: SparkOne migration ($1M+/mo saved, 400+ users/200+ jobs), scaled Trino to 500K+ queries/day, 2K MAU (+40% adoption, -60% errors, -30% cost). Earlier: founded Analytics Data Products team (grew to 15), built c360 CDP on Azure Databricks (1B+ API calls, 7 use-cases in 8 months — a published Databricks customer story). Zomato 2015-18: 2.3x food-delivery growth in 4 months. Founder, Blink Autos. Consulting (MXV, Takshashila). IIT Madras.
+Hands-on agentic AI: agents, MCP, RAG, evals; Smart Segments GenAI text-to-segment; BMAX (code graphs + MCP + Slack bot); shipped iOS app Meetly (~71 paying subscribers).
+I'm targeting LEADERSHIP-ONLY roles (EM / Sr Manager / Director / Head / Field CTO), Singapore-first then PR-pathway geos (Germany, UK, Ireland, EU).
+
+## Target roles — read each JD
+1. Databricks — Sr. Manager, AI Forward Deployed Engineering, APJ (Singapore): https://www.databricks.com/company/careers/professional-services-operations/sr-manager-ai-forward-deployed-engineering-fde---apj-8061930002
+2. GetYourGuide — Senior Engineering Manager, AI Platform (Berlin): https://getyourguide.careers/jobs/7422312?gh_jid=7422312
+3. Spotify — Engineering Manager, Experimentation (Stockholm): https://jobs.lever.co/spotify/64ef2493-3b1e-407a-ac07-9e95a57f6d7c
+4. Databricks — Director, Field Engineering (Singapore): https://www.databricks.com/company/careers/field-engineering---other/director-field-engineering-8397564002
+5. Isomorphic Labs — Director of Engineering, ML Platform (London): https://job-boards.greenhouse.io/isomorphiclabs/jobs/5481701004
+6. Hightouch — Engineering Manager, Agents (Remote): https://job-boards.greenhouse.io/hightouch/jobs/6020299004
+7. n8n — AI Engineering Manager (Remote/Europe): https://jobs.ashbyhq.com/n8n/f814f5ce-b615-413d-bbe0-b5786b3872e9
+
+## My base resume (paste below)
+&lt;&lt;&lt;PASTE YOUR BASE RESUME HERE&gt;&gt;&gt;
+
+## What I want you to do
+1. Open and read each JD above. Extract the requirements, repeated themes, and exact keywords each role screens for.
+2. Find the points that recur across MULTIPLE roles — those are where my BASE resume should get sharper (highest ROI).
+3. Rewrite my base resume to land those cross-cutting points harder. For each change, show: the original line, the proposed line, and which role(s) it serves. Prioritize:
+   - A dedicated "Applied/Agentic AI" block (Smart Segments text-to-segment, evals/RAG/MCP, BMAX, Meetly).
+   - GrabX framed for BOTH velocity and guardrails/safety.
+   - Internal platform users reframed as "customers" with SLAs/adoption + second-line leadership made explicit.
+   - Data-platform-at-scale / distributed systems (Trino 500K q/day, Kafka/Flink, 1B+ API calls).
+   - An explicit reliability/efficiency block (canary -40%, Trino -60% errors/98% budget, Scribe -60%, $1M+/mo).
+   - Zero-to-one founding + business/value-framed metrics (+30-40% conversion, 1.6x targeting).
+4. Output a consolidated, deduped KEYWORD BANK grouped by theme (Leadership / AI-ML / Data-Platform / Reliability-Infra / Field-Delivery) so I can ATS-check coverage.
+5. Give a one-line "lead-with" framing per role for when I later tailor.
+
+## Hard rules (do NOT overclaim)
+- My customer-facing team leadership is THIN — I led INTERNAL platform teams. Reframe honestly (founder + exec-stakeholder + Meetly paying-customers story); never claim I ran a pre-sales/quota-carrying org.
+- I was INSIDE Zomato/Grab during their growth, not the driver of IPOs — no "scaled to IPO" framing.
+- Meetly is small (~71 paying subs) — frame as founder-to-customer evidence, not scale.
+- Every claim must map to something real above. No invented metrics, no buzzwords, active voice, no em-dashes.
+
+Deliver: (A) the sharpened base resume, (B) the change log (original, proposed, role served), (C) the keyword bank, (D) per-role lead-with lines.</textarea>
+    <div class="hint">Don't forget to replace the &lt;&lt;&lt;PASTE…&gt;&gt;&gt; line with your resume before sending.</div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead">
+      <div>
+        <h2>Per-role tailoring</h2>
+        <div class="meta">Tailor base resume to ONE role · lead-with framing · ATS coverage · cover-letter highlights</div>
+      </div>
+      <button onclick="copyPrompt('p2', this)">Copy</button>
+    </div>
+    <textarea id="p2" readonly spellcheck="false">You are an expert resume strategist. Tailor my resume to ONE specific role, honestly and without overclaiming.
+
+## About me (ground truth)
+Saubhagya Awaneesh — Senior Engineering Manager, Multiple Data Platforms at Grab (Singapore); 25+ engineers across SG/MY/ID/VN with EMs reporting to me. Owns CDP (1.6x targeting, 60+ services/8 product lines, Scenarios sub-15s, +30-40% conversion), GrabX (experimentation + config: canary -40% incidents, automated A/B days&gt;hours, 3-5 person-days/test), Scribe (-60% bad events). SparkOne migration ($1M+/mo), Trino 500K+ q/day, 2K MAU (+40% adoption, -60% errors, -30% cost). Founded Analytics Data Products (-&gt;15), built c360 CDP on Azure Databricks (1B+ API calls, a published Databricks customer story). Agentic AI: agents/MCP/RAG/evals, Smart Segments GenAI text-to-segment, BMAX, Meetly iOS (~71 paying subs). Zomato 2.3x food delivery in 4 months. Founder Blink Autos. IIT Madras. Leadership-only target; Singapore-first then PR-pathway geos.
+
+## The role
+COMPANY / ROLE: &lt;&lt;&lt;e.g. Databricks — Sr Manager, AI FDE, APJ&gt;&gt;&gt;
+JD: &lt;&lt;&lt;PASTE JOB DESCRIPTION TEXT OR URL&gt;&gt;&gt;
+
+## My base resume (paste below)
+&lt;&lt;&lt;PASTE YOUR BASE RESUME HERE&gt;&gt;&gt;
+
+## Do this
+1. Read the JD. Detect the role archetype (forward-deployed leadership / internal AI-platform / experimentation / field-engineering / ML-platform) and the top 6-8 requirements + exact keywords.
+2. Produce a TAILORED version of my resume for this role:
+   - Rewrite the summary to lead with the single framing this role screens for.
+   - Reorder/rewrite bullets to front-load the matching proof points (keep every metric real).
+   - Mirror the JD's exact keywords where truthful (ATS).
+3. Change log: original line, tailored line, which JD requirement it answers.
+4. ATS coverage check: JD keywords I now cover vs any I genuinely can't claim.
+5. Three cover-letter-ready highlight sentences for this role.
+
+## Hard rules (do NOT overclaim)
+- Customer-facing team leadership is THIN (I led INTERNAL platform teams) — reframe honestly via founder + exec-stakeholder + Meetly paying-customers; never claim a pre-sales/quota org.
+- Inside Zomato/Grab during growth, NOT the IPO driver — no "scaled to IPO."
+- Meetly ~71 paying subs — founder-to-customer evidence, not scale.
+- Real claims only, active voice, no buzzwords, no em-dashes.
+
+Deliver: tailored resume, change log, ATS coverage, 3 highlight sentences.</textarea>
+    <div class="hint">Fill in the role + JD, and paste your (sharpened) base resume.</div>
+  </div>
+
+  <div class="card">
+    <div class="cardhead">
+      <div>
+        <h2>LinkedIn referral message</h2>
+        <div class="meta">Connect note + referral ask + a paste-ready blurb · personalized, honest, high-reply</div>
+      </div>
+      <button onclick="copyPrompt('p3', this)">Copy</button>
+    </div>
+    <textarea id="p3" readonly spellcheck="false">You write short, high-reply-rate LinkedIn outreach for a senior engineering leader. Honest, specific, no fluff.
+
+## About me (my hook)
+Saubhagya Awaneesh — Senior Engineering Manager at Grab (Singapore). I lead a 25+ engineer org across SG/MY/ID/VN and own Grab's CDP, experimentation (GrabX), and instrumentation platforms; built c360 on Azure Databricks (1B+ API calls, a published Databricks customer story); hands-on with agentic AI (agents/MCP/RAG/evals) and shipped my own iOS app with paying users; streaming depth (Kafka/Flink). Targeting leadership roles; Singapore-first, open to PR-pathway geos.
+
+## Fill in the target
+PERSON NAME: &lt;&lt;&lt;name&gt;&gt;&gt;
+THEIR TITLE / TEAM: &lt;&lt;&lt;e.g. Director, Forward Deployed Engineering&gt;&gt;&gt;
+COMPANY: &lt;&lt;&lt;company&gt;&gt;&gt;
+ROLE I WANT: &lt;&lt;&lt;role title + link&gt;&gt;&gt;
+SHARED CONTEXT (optional): &lt;&lt;&lt;e.g. both ex-Grab / ex-Gojek / ex-Zomato; a mutual connection; or "none"&gt;&gt;&gt;
+
+## Write 3 messages
+1. CONNECT NOTE (under 280 chars, NO ask) — a specific reason to connect; reference their team/work; lead with my most relevant hook for THIS company. Use shared context if any.
+2. REFERRAL ASK (after one reply, ~4-6 sentences) — say I'm seriously considering the role, give ONE concrete proof point that maps to it, ask if they'd refer me or point me to the owner, and offer a 3-line blurb they can paste so it's zero effort.
+3. THE 3-LINE BLURB they can paste internally on my behalf (third person, crisp, one metric).
+
+## Rules
+- Specific, warm, no buzzwords, no flattery, no "I hope this finds you well." Active voice, no em-dashes.
+- Pick the hook that fits THIS company: Databricks -&gt; the c360-on-Databricks customer story; an experimentation team -&gt; GrabX; a streaming company -&gt; Kafka/Flink.
+- Don't overclaim: I led internal platform teams (not pre-sales/customer orgs); I was inside Grab/Zomato's growth, not the IPO driver.
+
+Deliver the 3 messages, ready to send.</textarea>
+    <div class="hint">Fill in the target person + role, then copy.</div>
+  </div>
+
+<script>
+async function copyPrompt(id, btn){
+  const el = document.getElementById(id);
+  const text = el.value;
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    el.focus(); el.select();
+    try{ document.execCommand('copy'); }catch(_){}
+  }
+  const old = btn.textContent;
+  btn.textContent = 'Copied ✓'; btn.classList.add('copied');
+  toast('Prompt copied');
+  setTimeout(()=>{ btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+}
+function toast(m){ const t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),1600); }
+</script>
+</body>
+</html>

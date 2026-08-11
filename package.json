@@ -21,6 +21,9 @@
     "scan:full": "node scan-ats-full.mjs",
     "validate:portals": "node validate-portals.mjs",
     "tracker": "node tracker.mjs",
+    "app": "node app/server.mjs",
+    "app:install": "bash service/install-service.sh",
+    "app:uninstall": "bash service/uninstall-service.sh",
     "patterns": "node analyze-patterns.mjs",
     "gemini:eval": "node gemini-eval.mjs",
     "postinstall": "npx playwright install chromium --with-deps || npx playwright install chromium --with-deps"

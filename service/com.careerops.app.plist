@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template. install-service.sh substitutes __NODE__, __REPO__, __PORT__ and
+     installs the result to ~/Library/LaunchAgents/com.careerops.app.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.careerops.app</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>__NODE__</string>
+    <string>__REPO__/app/server.mjs</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>__REPO__</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>APP_PORT</key>
+    <string>__PORT__</string>
+    <key>APP_HOST</key>
+    <string>0.0.0.0</string>
+    <key>PATH</key>
+    <string>__NODEDIR__:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+
+  <key>StandardOutPath</key>
+  <string>__REPO__/app/logs/app.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>__REPO__/app/logs/app.err.log</string>
+</dict>
+</plist>
